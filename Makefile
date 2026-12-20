@@ -11,7 +11,7 @@
 #   make TOOLCHAIN=bebbo AMIGA=/opt/amiga
 #   make TOOLCHAIN=bartman BARTMAN=/path/to/bartman/bin/linux
 
-BARTMAN ?= /home/john/.vscode/extensions/bartmanabyss.amiga-debug-1.8.2/bin/linux
+BARTMAN ?= $(lastword $(sort $(wildcard $(HOME)/.vscode/extensions/bartmanabyss.amiga-debug-*/bin/linux)))
 AMIGA   ?= /opt/amiga
 
 ifeq ($(origin TOOLCHAIN),undefined)

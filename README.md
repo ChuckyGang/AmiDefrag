@@ -271,7 +271,7 @@ pfs3aio, SmartFilesystem from `~/UAE/WB323/L`), writes one big filler,
 then fills the disk with alternating small fillers and real small files
 (up to 32 KB), deletes the fillers so the free space becomes a sieve of
 1-16 KB holes plus one large run, and copies the larger real files into
-the holes (`/mnt/share/Amiga/Demos`, `MODULES` and then `~/UAE/WB323` by
+the holes (a demo collection, a module collection and a WB3.2 install by
 default, `--src` to change). The handler's own allocator does the
 fragmenting, so the layout is what a real Amiga would produce; nothing
 has to be deleted afterwards. The emulated handlers manage roughly 2 MB/s

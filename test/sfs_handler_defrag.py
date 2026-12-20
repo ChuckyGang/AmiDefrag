@@ -16,7 +16,7 @@ Checks, in order:
   4. Stats after, and the md5s again.
 
 Run with amifuse's Python (the shebang of ~/.local/bin/amifuse):
-  /home/john/.local/share/pipx/venvs/amifuse/bin/python test/sfs_handler_defrag.py \
+  ~/.local/share/pipx/venvs/amifuse/bin/python test/sfs_handler_defrag.py \
       test/work/sfs64.hdf --partition FRG2 [--max-steps N] [--no-md5]
 """
 import argparse
