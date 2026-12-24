@@ -134,6 +134,30 @@ catalog: $(CD_FILE) $(GENCAT)
 
 icon: $(program).info
 
+# The archive, from what is in out/ (does not compile anything; the release
+# job uses it too).
+LHA ?= out/AmiDefrag.lha
+lha:
+	@python3 $(GENCAT) ct $(CD_FILE) obj/AmiDefrag.ct yourlanguage
+	@python3 support/make_lha.py $(LHA) \
+	    AmiDefrag/AmiDefrag:$(program) \
+	    AmiDefrag/AmiDefrag.info:$(program).info \
+	    AmiDefrag/README.md:README.md \
+	    AmiDefrag/LICENSE:LICENSE \
+	    AmiDefrag/Catalogs/AmiDefrag.cd:$(CD_FILE) \
+	    AmiDefrag/Catalogs/AmiDefrag.ct:obj/AmiDefrag.ct \
+	    AmiDefrag/Catalogs/README.txt:catalogs/README.txt \
+	    AmiDefrag/support/gencat.py:support/gencat.py
+
+# Both files for Aminet. The version comes from version.h.
+aminet: all
+	@mkdir -p out/aminet
+	@$(MAKE) --no-print-directory lha LHA=out/aminet/AmiDefrag.lha
+	@v=$$(sed -n 's/^#define AMIDEFRAG_VERNUM *"\(.*\)".*/\1/p' src/version.h); \
+	  test -n "$$v" && sed "s/@VERSION@/$$v/" support/aminet/AmiDefrag.readme >out/aminet/AmiDefrag.readme
+
+.PHONY: lha aminet
+
 $(program).info: support/icon.png support/make_icon.py
 	$(info Generating $@)
 	@python3 support/make_icon.py $@

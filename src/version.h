@@ -1,8 +1,8 @@
 #ifndef VERSION_H
 #define VERSION_H
 
-#define AMIDEFRAG_VERNUM   "0.5"
-#define AMIDEFRAG_VERDATE  "01.11.2026"      /* dd.mm.yyyy, update with VERNUM */
+#define AMIDEFRAG_VERNUM   "0.6"
+#define AMIDEFRAG_VERDATE  "24.12.2026"      /* dd.mm.yyyy, update with VERNUM */
 #define AMIDEFRAG_VERSION  "V" AMIDEFRAG_VERNUM
 #define AMIDEFRAG_VERTITLE "AmiDefrag " AMIDEFRAG_VERSION
 /* AmigaOS "Version" command string; defined in main.c (kept alive there). */

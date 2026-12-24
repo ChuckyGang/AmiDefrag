@@ -3,12 +3,17 @@
 A disk defragmenter for AmigaOS with the classic Windows-defrag block map,
 built so that the disk is **never left in a dangerous state**.
 
-> Status: **v0.5, all three engines in testing.** AmiDefrag analyses FFS,
+> Status: **v0.6, tested on real Amigas.** AmiDefrag analyses FFS,
 > PFS3 and SFS volumes and draws their block map, defragments **OFS/FFS**
 > and **PFS3** volumes with the per-file single-sector commit design
 > below, and defragments **SFS** volumes by driving the SmartFilesystem
-> handler's own step-by-step defragmenter. Tested on images and under
-> emulation; treat the engines as beta on real disks and keep backups.
+> handler's own step-by-step defragmenter. Always have a
+> backup before you defragment.
+
+> **Not recommended for SSDs, CF cards and SD cards.** They have no head to
+> move, so there is little or no speed to gain, and all the extra writing
+> wears them out. AmiDefrag is meant for real, spinning hard disks.
+> Analyzing only reads and is safe on any disk.
 
 ## Download
 
@@ -142,6 +147,7 @@ volumes, hard links skipped as headers only), PFS3 `PFS\x`/`PDS\x`
 
 ```
 make                 # Amiga binary out/AmiDefrag (+ .info), Bartman toolchain
+make aminet          # out/aminet/AmiDefrag.lha and .readme, ready to upload
 make linux           # native Linux CLI host/amidefrag (image mode, plain gcc)
 make linux-gui       # native Linux GTK3 window host/amidefrag-gui (needs libgtk-3-dev)
 make testdisk        # test/test.hdf: FFS + PFS3 + SFS partitions with files

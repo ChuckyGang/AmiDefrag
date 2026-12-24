@@ -175,7 +175,7 @@ MSG_ABOUT_TITLE
 About %s
 ;
 MSG_ABOUT_BODY
-AmiDefrag %s\nBuilt: %s\nDisk defragmenter for AmigaOS with the classic block map.\n\nFiles are moved one at a time with a journaled, single-write\ncommit per file, so the volume stays valid at every moment.\nOFS/FFS, PFS3 and SFS defragmentation.\n\nA native GadTools application, no dependencies beyond the ROM.\n\nDirector: John Hertell\nCode: Claude Code (Anthropic)\n\nhttps://github.com/ChuckyGang/AmiDefrag\n\nMIT License \xA9 2026 John Hertell
+AmiDefrag %s\nBuilt: %s\nDisk defragmenter for AmigaOS with the classic block map.\n\nFiles are moved one at a time with a journaled, single-write\ncommit per file, so the volume stays valid at every moment.\nOFS/FFS, PFS3 and SFS defragmentation.\n\nA native GadTools application, no dependencies beyond the ROM.\n\nNot recommended for SSD, CF and SD cards: no speed to gain,\nand the extra writing wears them out.\n\nDirector: John Hertell\nCode: Claude Code (Anthropic)\n\nhttps://github.com/ChuckyGang/AmiDefrag\n\nMIT License \xA9 2026 John Hertell
 ;
 MSG_SFS_WARNING_BODY
 EXPERIMENTAL SOFTWARE - UNDER DEVELOPMENT\n\nAmiDefrag will drive the defragmenter built into the\nSmartFilesystem handler of %s (%s:). The handler moves the\nblocks itself, one transaction-safe step at a time, and the\nvolume stays mounted and usable meanwhile. It also packs files\ntogether to consolidate free space, so it moves more than the\nfragmented files and can take a long time; Stop ends the run\nafter the current step.\n\nHandler: SmartFilesystem %lu.%lu, stack %lu bytes\n%lu files, %lu fragmented, %lu extra pieces.\n\nKeep a FULL BACKUP anyway. The author accepts NO responsibility\nfor any loss of data caused by this software.

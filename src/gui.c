@@ -478,7 +478,7 @@ static LONG ask(struct Gui *g, const char *title, const char *body, const char *
 
 static void show_about(struct Gui *g)
 {
-    char body[600];
+    char body[1000];
     static char title[64];
     AD_SNPRINTF(body,
         GS(MSG_ABOUT_BODY),

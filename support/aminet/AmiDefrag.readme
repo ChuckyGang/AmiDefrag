@@ -1,0 +1,71 @@
+Short:        Safe defragmenter for FFS, PFS3 and SFS
+Author:       John Hertell (direction), Claude Code (programming)
+Uploader:     chucky@thegang.nu (John Hertell)
+Type:         disk/optim
+Version:      @VERSION@
+Architecture: m68k-amigaos >= 2.0.4
+Distribution: Aminet
+
+AmiDefrag defragments hard disk partitions and shows it on a block map,
+like the old Windows defragmenter.  It moves one file at a time and keeps
+the disk valid all the way, so a crash or power cut in the middle does
+not cost you the partition.
+
+
+NOT FOR SSD, CF AND SD CARDS
+
+ Defragmenting an SSD, a CF card or an SD card is not recommended.  They
+ have no head to move, so there is little or no speed to gain, and all
+ the extra writing wears them out.  AmiDefrag is meant for real, spinning
+ hard disks.  Analyzing only reads and is safe on any disk.
+
+
+HOW IT WAS MADE
+
+ The code was written by an AI, Claude Code from Anthropic.  The idea,
+ the decisions and the testing on real Amigas are John Hertell's.  The
+ source is open, see the address below.
+
+
+WHAT IT DOES
+
+  - Shows a map of the disk: free, data, fragmented and system blocks.
+  - Defragments OFS/FFS and PFS3.  Each file is copied, read back and
+    checked before the old copy is given up.
+  - Defragments SFS through the SFS handler's own defragmenter (handler
+    1.83 or newer).
+  - Can be stopped at any time; the rest can be done later.
+  - Defragments the boot volume too, in live mode: files that are open
+    are left where they are.
+  - Works from a window or from the Shell, with a dry run for FFS and
+    PFS3 that writes nothing.
+  - Localised through locale.library (translation template included).
+
+
+REQUIREMENTS
+
+ AmigaOS 2.04 or later, any 68k CPU.
+
+
+INSTALLATION
+
+ Copy AmiDefrag with its icon to any drawer.  README.md explains the rest.
+
+
+WARNING
+
+ It is tested on real Amigas, but always have a backup before you
+ defragment.
+
+
+SOURCE, NEWEST BUILD AND BUG REPORTS
+
+ https://github.com/ChuckyGang/AmiDefrag
+
+ A bootable floppy image, for defragmenting the boot volume, and versions
+ for Linux are there too.
+
+
+LICENCE
+
+ MIT licence, see the file LICENSE in the archive.

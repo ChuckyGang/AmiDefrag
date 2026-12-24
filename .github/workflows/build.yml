@@ -137,13 +137,7 @@ jobs:
       - name: Create LHA archive
         run: |
           ARCHIVE="AmiDefrag-${{ steps.date.outputs.DATE }}-PROTO.lha"
-          python3 support/make_lha.py "$ARCHIVE" \
-            "AmiDefrag:out/AmiDefrag" \
-            "AmiDefrag.info:out/AmiDefrag.info" \
-            "README.md:README.md" \
-            "Catalogs/AmiDefrag.cd:catalogs/AmiDefrag.cd" \
-            "Catalogs/README.txt:catalogs/README.txt" \
-            "support/gencat.py:support/gencat.py"
+          make lha LHA="$ARCHIVE"
           ls -lh "$ARCHIVE"
       - name: Replace rolling PROTO release
         env:
