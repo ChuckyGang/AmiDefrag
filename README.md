@@ -17,7 +17,7 @@ built so that the disk is **never left in a dangerous state**.
 
 ## Download
 
-**[Latest build](https://github.com/ChuckyGang/AmiDefrag/releases/latest)** — the
+**[Latest build](https://github.com/ChuckyGang/AmiDefrag)**, under **Releases** on that page — the
 Amiga executable with icon in an LHA archive, a bootable floppy image
 (`.adf`, see *The boot volume* below), plus the native Linux CLI
 (`amidefrag-linux-x86_64`) and the Linux GTK window
