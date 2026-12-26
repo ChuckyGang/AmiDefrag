@@ -109,7 +109,7 @@ MSG_GUI_SELECT_AND_ANALYZE
 Select a volume and press Analyze.
 ;
 MSG_GUI_NO_PARTITIONS
-No partitions found in the DOS device list.
+No partitions with a supported filesystem found.
 ;
 MSG_GUI_SELECT_FIRST
 Select a volume first.
@@ -280,7 +280,7 @@ MSG_CLI_DEVICE_IO
 Device I/O: %lu blocks read, %lu written\n
 ;
 MSG_CLI_NO_PARTITIONS
-No partitions found.\n
+No partitions with a supported filesystem found.\n
 ;
 MSG_CLI_LIST_HEADER
 Name   Volume            Filesystem        Size      Device\n
@@ -349,7 +349,7 @@ MSG_CLI_CANNOT_OPEN_IMAGE
 Cannot open image %s\n
 ;
 MSG_CLI_PARTITION_NOT_FOUND
-Partition not found. Use LIST to see what is there.\n
+Partition not found, or its filesystem is not supported. Use LIST to see what is there.\n
 ;
 MSG_CLI_CANNOT_OPEN_UNIT
 Cannot open %s unit %lu\n

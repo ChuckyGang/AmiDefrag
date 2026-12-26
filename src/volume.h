@@ -9,6 +9,8 @@
  *                            (Amiga only; no disk I/O - a memory walk)
  *   Volume_EnumerateImage    the RDB of an opened disk/image, or the whole
  *                            image as one partition when it has no RDB
+ *
+ * Both list only partitions whose filesystem AmiDefrag can handle.
  */
 #ifndef VOLUME_H
 #define VOLUME_H

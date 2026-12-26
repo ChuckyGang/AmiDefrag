@@ -25,6 +25,14 @@ UWORD Volume_FsKind(ULONG dostype)
     return FS_UNKNOWN;
 }
 
+/* Worth listing: a filesystem we have a parser for, on a partition with
+ * blocks in it.  Everything else (CrossDOS/FAT cards such as CF0:, CDs,
+ * swap partitions...) is left out of the lists. */
+static BOOL volume_usable(const struct VolumeInfo *v)
+{
+    return v->fskind != FS_UNKNOWN && v->num_blocks > 0;
+}
+
 const char *Volume_FsName(ULONG dostype, char *buf, ULONG buflen)
 {
     char id[5];
@@ -140,6 +148,7 @@ void Volume_EnumerateMounted(struct VolumeList *vl)
             finish_from_envec(v, de[DE_SIZEBLOCK], de[DE_NUMHEADS], de[DE_SECSPERBLK],
                               de[DE_BLKSPERTRACK], de[DE_RESERVEDBLKS],
                               de[DE_LOWCYL], de[DE_UPPERCYL], de[DE_DOSTYPE]);
+            if (!volume_usable(v)) continue;
             tasks[vl->count] = d->dol_Task;
             v->handler = d->dol_Task;
             vl->count++;
@@ -244,8 +253,12 @@ BOOL Volume_EnumerateImage(struct BlockDev *bd, struct VolumeList *vl,
         v->dostype     = bel(buf, 0);
         v->fskind      = Volume_FsKind(v->dostype);
         v->heads = 1; v->bpt = 1; v->lowcyl = 0; v->highcyl = v->num_blocks ? v->num_blocks - 1 : 0;
-        vl->count = 1;
         FreeVec(buf);
+        if (!volume_usable(v)) {
+            if (err) strncpy(err, "no RDB and no supported filesystem found", errlen - 1);
+            return FALSE;
+        }
+        vl->count = 1;
         return TRUE;
     }
 
@@ -272,11 +285,11 @@ BOOL Volume_EnumerateImage(struct BlockDev *bd, struct VolumeList *vl,
                               DEV(DE_LOWCYL), DEV(DE_UPPERCYL), DEV(DE_DOSTYPE));
 #undef DEV
         }
-        if (v->heads && v->bpt) vl->count++;
+        if (v->heads && v->bpt && volume_usable(v)) vl->count++;
         part = bel(buf, PB_NEXT / 4);
     }
 
     FreeVec(buf);
-    if (vl->count == 0 && err) strncpy(err, "RDB has no usable partitions", errlen - 1);
+    if (vl->count == 0 && err) strncpy(err, "RDB has no partitions with a supported filesystem", errlen - 1);
     return vl->count > 0;
 }

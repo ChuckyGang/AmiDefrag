@@ -44,7 +44,8 @@ valid at every instant. AmiDefrag follows that model.
 ## What it does today
 
 * Lists the partitions in the DOS device list (name, volume, filesystem,
-  size), or the partitions in an RDB disk image.
+  size), or the partitions in an RDB disk image. Only partitions with a
+  supported filesystem are listed; FAT cards, CDs and the like are left out.
 * Builds a per-block map of a volume by reading the filesystem's own
   structures: bitmap, directories, file headers / anode chains / extent
   tree. Classes: free, data, fragmented data, system, reserved, unknown.
